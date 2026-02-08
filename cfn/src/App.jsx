@@ -1,23 +1,18 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, NavLink, Link, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, NavLink, Link, useLocation, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
-import Nosotros from "./pages/Nosotros";
 import Ministerios from "./pages/Ministerios";
 import Eventos from "./pages/Eventos";
-import Horarios from "./pages/Horarios";
-import Predicaciones from "./pages/Predicaciones";
-import Ofrendar from "./pages/Ofrendar";
+import Recursos from "./pages/Recursos";
+import Conecta from "./pages/Conecta";
 import Contacto from "./pages/Contacto";
 
 const quickLinks = [
-  { name: "Inicio", path: "/" },
-  { name: "Quiénes Somos", path: "/nosotros" },
+  { name: "Inicio", path: "/home" },
   { name: "Ministerios", path: "/ministerios" },
   { name: "Eventos", path: "/eventos" },
-  { name: "Horarios", path: "/horarios" },
-  { name: "Predicaciones", path: "/predicaciones" },
-  { name: "Ofrendar", path: "/ofrendar" },
-  { name: "Contacto", path: "/contacto" }
+  { name: "Recursos", path: "/recursos" },
+  { name: "Conecta", path: "/conecta" }
 ];
 
 function ScrollToTop() {
@@ -71,6 +66,7 @@ function BackToTop() {
 
 function Layout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     if (menuOpen) {
@@ -83,13 +79,17 @@ function Layout({ children }) {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="page">
       <nav className="nav">
         <div className="container nav__content">
-          <Link to="/" className="logo" onClick={closeMenu}>
+          <Link to="/home" className="logo" onClick={closeMenu}>
             <span>LogoCFN Coacalco</span>
             <small>Centro Familiar Para las Naciones</small>
             <small>Coacalco</small>
@@ -178,13 +178,12 @@ function App() {
       <ScrollToTop />
       <Layout>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/" element={<Navigate to="/home" replace />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/ministerios" element={<Ministerios />} />
           <Route path="/eventos" element={<Eventos />} />
-          <Route path="/horarios" element={<Horarios />} />
-          <Route path="/predicaciones" element={<Predicaciones />} />
-          <Route path="/ofrendar" element={<Ofrendar />} />
+          <Route path="/recursos" element={<Recursos />} />
+          <Route path="/conecta" element={<Conecta />} />
           <Route path="/contacto" element={<Contacto />} />
         </Routes>
       </Layout>

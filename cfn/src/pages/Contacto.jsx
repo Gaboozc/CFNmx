@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Contacto() {
   const [formData, setFormData] = useState({
@@ -80,16 +81,14 @@ function Contacto() {
             </div>
             
             <div className="contact__detail">
-              <div className="contact__detail-icon">📱</div>
+              <div className="contact__detail-icon">🤝</div>
               <div>
-                <h4>Síguenos en Redes</h4>
-                <p>
-                  <a href="https://facebook.com/cfnac" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Facebook: /cfnac</a><br />
-                  <a href="https://instagram.com/cfn_coacalco" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Instagram: /cfn_coacalco</a><br />
-                  <a href="https://tiktok.com/@cfn_coacalco" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Tik tok: /cfn_coacalco</a><br />
-                  <a href="https://youtube.com/@cfncomunicaciones" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Youtube: cfncomunicaciones</a><br />
-                  <a href="https://open.spotify.com/user/cfnpredicaciones" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Spotify: CFN predicaciones</a>
-                </p>
+                <h4>Conecta con CFN</h4>
+                <p>Encuentra nuestras redes y recursos en las nuevas secciones.</p>
+                <div className="media-actions">
+                  <Link to="/conecta" className="btn btn--ghost">Redes sociales</Link>
+                  <Link to="/recursos" className="btn btn--ghost">Recursos</Link>
+                </div>
               </div>
             </div>
           </div>

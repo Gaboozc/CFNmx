@@ -2,35 +2,51 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 function Home() {
-  const highlights = [
-    { label: "Familias atendidas", value: "12K+" },
-    { label: "Programas activos", value: "25+" },
-    { label: "Voluntarios", value: "300+" },
-    { label: "Años de impacto", value: "18" }
-  ];
+  const welcomeVideoUrl = "https://www.youtube.com/embed?listType=user&list=cfncomunicaciones";
 
   return (
     <>
-      <section className="hero" id="hero">
-        <div className="container hero__content">
-          <div className="hero__copy">
-            <h1>Centro Familiar para las Naciones</h1>
-            <p>Coacalco</p>
-            <div className="hero__actions">
-              <Link to="/nosotros" className="btn btn--primary">Conoce más</Link>
-              <Link to="/horarios" className="btn btn--ghost">Ver horarios</Link>
+      <section className="section" id="welcome-video">
+        <div className="container">
+          <div className="section__header">
+            <span className="eyebrow">Bienvenida</span>
+            <h2>Video de Bienvenida del Pastor</h2>
+            <p>Conoce el corazón de nuestra casa espiritual y la vision que Dios nos ha confiado para servir a las familias.</p>
+          </div>
+          <div className="media-grid">
+            <div className="card card--shadow media-card">
+              <div className="media-embed">
+                <iframe
+                  src={welcomeVideoUrl}
+                  title="Video de bienvenida del pastor"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              </div>
+            </div>
+            <div className="card card--shadow media-card">
+              <h3>Una palabra de esperanza</h3>
+              <p>
+                Nuestro pastor comparte la esencia de CFN Coacalco: una familia con proposito que adora, sirve y
+                acompana a otros en su caminar con Cristo.
+              </p>
+              <div className="media-actions">
+                <Link to="/conecta" className="btn btn--ghost">Conecta con nosotros</Link>
+                <Link to="/ministerios" className="btn btn--primary">Descubre ministerios</Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section" id="welcome">
+      <section className="section" id="about">
         <div className="container">
           <div className="section__header">
             <span className="eyebrow">Quiénes Somos</span>
             <h2>Una Familia con Propósito</h2>
             <p>Somos una iglesia evangélica cristiana donde cada persona es valorada y bienvenida. En CFN Coacalco vivimos en amor, respeto y adoración genuina, honrando al Padre, al Hijo y al Espíritu Santo. Enseñamos sana doctrina, reconocemos los dones del Espíritu y preparamos a quienes desean servir a Dios.</p>
-            <Link to="/nosotros" className="btn btn--primary" style={{ marginTop: '1rem' }}>Ver más sobre nosotros</Link>
+            <Link to="/conecta" className="btn btn--primary" style={{ marginTop: '1rem' }}>Conoce nuestra comunidad</Link>
           </div>
           <div className="grid grid--4">
             {[
@@ -65,59 +81,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="section section--light">
-        <div className="container">
-          <div className="section__header">
-            <h2>Próximos Eventos</h2>
-            <p>Únete a Nosotros - Eventos diseñados para fortalecer tu fe, conectar con otros creyentes y crecer en comunidad.</p>
-          </div>
-          <div className="grid grid--3">
-            {[
-              {
-                title: "Reunión de Jóvenes",
-                day: "Todos los Sábados",
-                time: "5:00 PM",
-                location: "CFN Coacalco"
-              },
-              {
-                title: "Reunión Miércoles",
-                day: "Miércoles",
-                time: "7:00 PM",
-                location: "En línea y/o presencial"
-              },
-              {
-                title: "Reuniones Dominicales",
-                day: "Domingo",
-                time: "8:00 AM | 10:00 AM | 12:30 PM",
-                location: "Templo CFN Coacalco"
-              }
-            ].map((event, idx) => (
-              <article key={idx} className="card">
-                <h3>{event.title}</h3>
-                <p><strong>{event.day}</strong></p>
-                <p>Hora: {event.time}</p>
-                <p>Lugar: {event.location}</p>
-              </article>
-            ))}
-          </div>
-          <div style={{ textAlign: "center", marginTop: "2rem" }}>
-            <Link to="/eventos" className="btn btn--primary">Ver todos los eventos</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="hero__stats">
-            {highlights.map((stat) => (
-              <div key={stat.label} className="stat-card">
-                <div className="stat-value">{stat.value}</div>
-                <div className="stat-label">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }
